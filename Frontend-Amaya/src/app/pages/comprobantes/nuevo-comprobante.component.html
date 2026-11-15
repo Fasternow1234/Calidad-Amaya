@@ -128,7 +128,7 @@
               </select>
               @if (productoDeLinea(i)) {
                 <small class="stock-info">
-                  Disponible: {{ productoDeLinea(i)!.stockTotal }} {{ productoDeLinea(i)!.unidadMedida?.toLowerCase() }}
+                  Disponible: {{ productoDeLinea(i)!.stockTotal }} {{ productoDeLinea(i)!.unidadMedida.toLowerCase() }}
                   · Almacén: {{ productoDeLinea(i)!.nombreAlmacenDefault || 'Sin almacén' }}
                 </small>
               }
