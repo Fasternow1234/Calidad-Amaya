@@ -22,6 +22,10 @@ h2 { margin: 0; font-size: 18px; }
 label { display: flex; flex-direction: column; gap: 7px; font-size: 13px; font-weight: 650; color: var(--text); }
 input, select { width: 100%; box-sizing: border-box; border: 1px solid var(--border); border-radius: 7px; background: var(--bg-app); color: var(--text); padding: 10px 11px; font: inherit; font-weight: 400; }
 input:focus, select:focus { outline: 2px solid rgba(25, 118, 210, .25); border-color: #1976d2; }
+.input-password { position: relative; display: flex; align-items: center; }
+.input-password input { padding-right: 44px; }
+.toggle-password { position: absolute; top: 50%; right: 8px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; padding: 0; transform: translateY(-50%); color: var(--text-soft); background: transparent; border: 0; border-radius: 6px; cursor: pointer; transition: background .15s, color .15s; }
+.toggle-password:hover { color: #1976d2; background: var(--bg-soft); }
 label small { color: #b91c1c; font-size: 12px; font-weight: 400; }
 .optional { color: var(--text-soft); font-size: 11px; font-weight: 400; }
 .password-field { grid-column: 1 / -1; }

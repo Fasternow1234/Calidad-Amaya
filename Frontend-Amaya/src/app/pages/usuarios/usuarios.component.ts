@@ -23,6 +23,7 @@ export class UsuariosComponent implements OnInit {
   readonly formularioVisible = signal(false);
   readonly editando = signal<Usuario | null>(null);
   readonly mostrarInactivos = signal(false);
+  readonly showPassword = signal(false);
   readonly mensaje = signal<string | null>(null);
   readonly error = signal<string | null>(null);
 
@@ -65,6 +66,7 @@ export class UsuariosComponent implements OnInit {
 
   nuevo(): void {
     this.editando.set(null);
+    this.showPassword.set(false);
     this.mensaje.set(null);
     this.error.set(null);
     this.form.reset({ nombreEmpleado: '', nombreUsuario: '', email: '', idRol: 0, password: '' });
@@ -75,6 +77,7 @@ export class UsuariosComponent implements OnInit {
 
   editar(usuario: Usuario): void {
     this.editando.set(usuario);
+    this.showPassword.set(false);
     this.mensaje.set(null);
     this.error.set(null);
     this.form.reset({
@@ -92,7 +95,12 @@ export class UsuariosComponent implements OnInit {
   cancelar(): void {
     this.formularioVisible.set(false);
     this.editando.set(null);
+    this.showPassword.set(false);
     this.error.set(null);
+  }
+
+  togglePassword(): void {
+    this.showPassword.update(visible => !visible);
   }
 
   guardar(): void {
