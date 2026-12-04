@@ -33,8 +33,10 @@ public class UsuarioController {
     }
 
     @PostMapping
-    public ResponseEntity<UsuarioResponse> crear(@Valid @RequestBody UsuarioRequest request) {
-        return ResponseEntity.ok(usuarioService.crear(request));
+    public ResponseEntity<UsuarioResponse> crear(
+            @Valid @RequestBody UsuarioRequest request,
+            @AuthenticationPrincipal UserDetails usuarioActual) {
+        return ResponseEntity.ok(usuarioService.crear(request, usuarioActual.getUsername()));
     }
 
     @PutMapping("/{id}")

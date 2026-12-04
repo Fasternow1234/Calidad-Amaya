@@ -46,7 +46,7 @@
           <label>Rol
             <select formControlName="idRol" [attr.aria-invalid]="form.controls.idRol.touched && form.controls.idRol.invalid" [attr.aria-describedby]="form.controls.idRol.touched && form.controls.idRol.invalid ? 'rol-error' : null">
               <option [ngValue]="0" disabled>Selecciona un rol</option>
-              @for (rol of roles(); track rol.id) { <option [ngValue]="rol.id">{{ rol.nombre }}</option> }
+              @for (rol of rolesDisponibles; track rol.id) { <option [ngValue]="rol.id">{{ rol.nombre }}</option> }
             </select>
             @if (form.controls.idRol.touched && form.controls.idRol.invalid) { <small id="rol-error">Selecciona un rol.</small> }
           </label>

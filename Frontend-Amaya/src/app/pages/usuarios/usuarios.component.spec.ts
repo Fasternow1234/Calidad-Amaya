@@ -1,24 +1,37 @@
 import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
+import { AuthService } from '../../services/auth.service';
 import { UsuarioService } from '../../services/usuario.service';
+import { Rol } from '../../models/usuario.models';
 import { UsuariosComponent } from './usuarios.component';
 
 describe('UsuariosComponent', () => {
-  it('associa el error de rol con el selector cuando falta seleccionarlo', async () => {
+  async function crearComponente(roles: Rol[] = []) {
     await TestBed.configureTestingModule({
       imports: [UsuariosComponent],
-      providers: [{
-        provide: UsuarioService,
-        useValue: {
-          listarRoles: () => of([]),
-          listar: () => of([])
+      providers: [
+        {
+          provide: AuthService,
+          useValue: { usuario: () => ({ rol: 'ADMINISTRADOR' }) }
+        },
+        {
+          provide: UsuarioService,
+          useValue: {
+            listarRoles: () => of(roles),
+            listar: () => of([])
+          }
         }
-      }]
+      ]
     }).compileComponents();
 
     const fixture = TestBed.createComponent(UsuariosComponent);
     fixture.detectChanges();
     await fixture.whenStable();
+    return fixture;
+  }
+
+  it('associa el error de rol con el selector cuando falta seleccionarlo', async () => {
+    const fixture = await crearComponente();
     fixture.componentInstance.nuevo();
     fixture.componentInstance.guardar();
     fixture.detectChanges();
@@ -29,21 +42,26 @@ describe('UsuariosComponent', () => {
     expect(fixture.nativeElement.querySelector('#rol-error')?.textContent).toContain('Selecciona un rol');
   });
 
-  it('muestra y oculta la contraseña del formulario', async () => {
-    await TestBed.configureTestingModule({
-      imports: [UsuariosComponent],
-      providers: [{
-        provide: UsuarioService,
-        useValue: {
-          listarRoles: () => of([]),
-          listar: () => of([])
-        }
-      }]
-    }).compileComponents();
-
-    const fixture = TestBed.createComponent(UsuariosComponent);
+  it('no ofrece el rol administrador al crear una cuenta como administrador', async () => {
+    const fixture = await crearComponente([
+      { id: 1, nombre: 'ADMINISTRADOR', descripcion: null },
+      { id: 2, nombre: 'ALMACENERO', descripcion: null },
+      { id: 3, nombre: 'VENDEDOR', descripcion: null }
+    ]);
+    fixture.componentInstance.nuevo();
     fixture.detectChanges();
-    await fixture.whenStable();
+
+    const opciones = Array.from(
+      (fixture.nativeElement.querySelector('select[formControlName="idRol"]') as HTMLSelectElement).options
+    ).map(option => option.textContent?.trim());
+
+    expect(opciones).not.toContain('ADMINISTRADOR');
+    expect(opciones).toContain('ALMACENERO');
+    expect(opciones).toContain('VENDEDOR');
+  });
+
+  it('muestra y oculta la contraseña del formulario', async () => {
+    const fixture = await crearComponente();
     fixture.componentInstance.nuevo();
     fixture.detectChanges();
 

@@ -8,6 +8,7 @@ import com.distribuidoraamaya.Backend_Amaya.entity.Usuario;
 import com.distribuidoraamaya.Backend_Amaya.repository.RolRepository;
 import com.distribuidoraamaya.Backend_Amaya.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -42,11 +43,13 @@ public class UsuarioService {
     }
 
     @Transactional
-    public UsuarioResponse crear(UsuarioRequest request) {
+    public UsuarioResponse crear(UsuarioRequest request, String usuarioActual) {
         String username = request.getNombreUsuario().trim();
         if (request.getPassword() == null || request.getPassword().isBlank()) {
             throw new IllegalArgumentException("La contraseña es obligatoria para crear un usuario");
         }
+        Rol rol = obtenerRol(request.getIdRol());
+        validarAsignacionRol(usuarioActual, null, rol);
         validarLongitudPassword(request.getPassword());
         validarUsuarioUnico(username, limpiar(request.getEmail()), null);
 
@@ -56,7 +59,7 @@ public class UsuarioService {
                 .nombreEmpleado(request.getNombreEmpleado().trim())
                 .email(limpiar(request.getEmail()))
                 .estado(1)
-                .rol(obtenerRol(request.getIdRol()))
+                .rol(rol)
                 .build();
         return toResponse(usuarioRepository.save(usuario));
     }
@@ -64,6 +67,8 @@ public class UsuarioService {
     @Transactional
     public UsuarioResponse actualizar(Long id, UsuarioRequest request, String usuarioActual) {
         Usuario usuario = obtenerUsuario(id);
+        Rol nuevoRol = obtenerRol(request.getIdRol());
+        validarAsignacionRol(usuarioActual, usuario.getRol(), nuevoRol);
         validarNoUltimoAdministrador(usuario, request.getIdRol(), usuario.getEstado(), usuarioActual);
         String username = request.getNombreUsuario().trim();
         validarUsuarioUnico(username, limpiar(request.getEmail()), id);
@@ -71,7 +76,7 @@ public class UsuarioService {
         usuario.setNombreUsuario(username);
         usuario.setNombreEmpleado(request.getNombreEmpleado().trim());
         usuario.setEmail(limpiar(request.getEmail()));
-        usuario.setRol(obtenerRol(request.getIdRol()));
+        usuario.setRol(nuevoRol);
         if (request.getPassword() != null && !request.getPassword().isBlank()) {
             validarLongitudPassword(request.getPassword());
             usuario.setPassword(passwordEncoder.encode(request.getPassword()));
@@ -100,6 +105,17 @@ public class UsuarioService {
         }
         if (usuario.getNombreUsuario().equals(usuarioActual) && !seguiraAdminActivo) {
             throw new IllegalArgumentException("No puedes quitarte el rol de administrador ni desactivar tu cuenta");
+        }
+    }
+
+    private void validarAsignacionRol(String usuarioActual, Rol rolActual, Rol nuevoRol) {
+        Usuario actor = usuarioRepository.findByNombreUsuario(usuarioActual)
+                .orElseThrow(() -> new AccessDeniedException("No se pudo validar el usuario autenticado"));
+        boolean esAdministrador = "ADMINISTRADOR".equals(actor.getRol().getNombre());
+        boolean asignaAdministrador = "ADMINISTRADOR".equals(nuevoRol.getNombre());
+        boolean yaEraAdministrador = rolActual != null && "ADMINISTRADOR".equals(rolActual.getNombre());
+        if (esAdministrador && asignaAdministrador && !yaEraAdministrador) {
+            throw new AccessDeniedException("Un administrador no puede crear otros administradores");
         }
     }
 

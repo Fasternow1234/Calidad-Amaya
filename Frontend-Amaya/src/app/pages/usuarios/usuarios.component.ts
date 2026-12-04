@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
+import { AuthService } from '../../services/auth.service';
 import { UsuarioService } from '../../services/usuario.service';
 import { Rol, Usuario } from '../../models/usuario.models';
 
@@ -14,6 +15,7 @@ import { Rol, Usuario } from '../../models/usuario.models';
 })
 export class UsuariosComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
+  private readonly authService = inject(AuthService);
   private readonly usuarioService = inject(UsuarioService);
 
   readonly usuarios = signal<Usuario[]>([]);
@@ -41,6 +43,14 @@ export class UsuariosComponent implements OnInit {
 
   get usuariosVisibles(): Usuario[] {
     return this.usuarios().filter(u => this.mostrarInactivos() || u.estado === 1);
+  }
+
+  get rolesDisponibles(): Rol[] {
+    const esAdministrador = this.authService.usuario()?.rol === 'ADMINISTRADOR';
+    const editandoAdministrador = this.editando()?.rol === 'ADMINISTRADOR';
+    return this.roles().filter(rol =>
+      !esAdministrador || rol.nombre !== 'ADMINISTRADOR' || editandoAdministrador
+    );
   }
 
   cargar(): void {
