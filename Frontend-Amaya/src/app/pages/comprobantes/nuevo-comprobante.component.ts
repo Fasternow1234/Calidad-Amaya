@@ -100,11 +100,14 @@ export class NuevoComprobanteComponent implements OnInit {
   });
 
   ngOnInit(): void {
-    const esVendedor = this.authService.usuario()?.rol === 'VENDEDOR';
+    const rol = this.authService.usuario()?.rol;
+    const esVendedor = rol === 'VENDEDOR';
     if (esVendedor) {
       this.form.controls.tipo.setValue('VENTA');
       this.form.controls.idCliente.setValidators([Validators.required, this.noCero]);
       this.form.controls.idCliente.updateValueAndValidity();
+    } else if (rol === 'ALMACENERO') {
+      this.form.controls.tipo.setValue('COMPRA');
     }
     if (!esVendedor) {
       this.proveedorService.listarActivos().subscribe({
@@ -116,10 +119,12 @@ export class NuevoComprobanteComponent implements OnInit {
       next: (data) => this.productos.set(data ?? []),
       error: () => this.errorMsg.set('Error al cargar productos')
     });
-    this.clienteService.listarActivos().subscribe({
-      next: (data) => this.clientes.set(data ?? []),
-      error: () => this.errorMsg.set('Error al cargar clientes')
-    });
+    if (rol !== 'ALMACENERO') {
+      this.clienteService.listarActivos().subscribe({
+        next: (data) => this.clientes.set(data ?? []),
+        error: () => this.errorMsg.set('Error al cargar clientes')
+      });
+    }
 
     this.agregarDetalle();
     this.sugerirCorrelativo();

@@ -10,10 +10,12 @@
       <div class="form-group">
         <label for="tipo">Tipo de operación <span class="requerido">*</span></label>
         <select id="tipo" formControlName="tipo" class="select-input">
-          @if (authService.usuario()?.rol === 'ADMINISTRADOR') {
+          @if (authService.usuario()?.rol === 'ADMINISTRADOR' || authService.usuario()?.rol === 'ALMACENERO') {
             <option value="COMPRA">Compra (ingresa mercadería)</option>
           }
-          <option value="VENTA">Venta (sale mercadería)</option>
+          @if (authService.usuario()?.rol === 'ADMINISTRADOR' || authService.usuario()?.rol === 'VENDEDOR') {
+            <option value="VENTA">Venta (sale mercadería)</option>
+          }
         </select>
       </div>
 

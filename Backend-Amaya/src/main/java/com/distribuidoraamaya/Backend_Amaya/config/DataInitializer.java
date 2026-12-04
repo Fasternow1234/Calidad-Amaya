@@ -51,7 +51,8 @@ public class DataInitializer implements CommandLineRunner {
                 movimientos, comprobantes, clientes, usuarios, kardex);
 
         Rol rolAlmacenero = crearRolSiNoExiste("ALMACENERO", "Gestión de almacenes e inventario");
-        asignarOpciones(rolAlmacenero, inicio, proveedores, categorias, productos, almacenes, movimientos, kardex);
+        asignarOpciones(rolAlmacenero, inicio, proveedores, categorias, productos, almacenes,
+                movimientos, comprobantes, kardex);
 
         Rol rolVendedor = crearRolSiNoExiste("VENDEDOR", "Gestión de clientes y ventas");
         asignarOpciones(rolVendedor, inicio, productos, comprobantes, clientes);

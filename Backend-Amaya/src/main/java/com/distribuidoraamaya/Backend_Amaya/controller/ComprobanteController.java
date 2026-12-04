@@ -15,7 +15,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/comprobantes")
-@PreAuthorize("hasAnyRole('ADMINISTRADOR', 'VENDEDOR')")
+@PreAuthorize("hasAnyRole('ADMINISTRADOR', 'ALMACENERO', 'VENDEDOR')")
 @RequiredArgsConstructor
 public class ComprobanteController {
 
@@ -26,6 +26,8 @@ public class ComprobanteController {
         List<ComprobanteResponse> comprobantes = comprobanteService.listar();
         if (esVendedor(usuario)) {
             comprobantes = comprobantes.stream().filter(c -> "VENTA".equals(c.getTipo())).toList();
+        } else if (esAlmacenero(usuario)) {
+            comprobantes = comprobantes.stream().filter(c -> "COMPRA".equals(c.getTipo())).toList();
         }
         return ResponseEntity.ok(comprobantes);
     }
@@ -57,10 +59,18 @@ public class ComprobanteController {
         return usuario.getAuthorities().stream().anyMatch(a -> "ROLE_VENDEDOR".equals(a.getAuthority()));
     }
 
+    private boolean esAlmacenero(UserDetails usuario) {
+        return usuario.getAuthorities().stream().anyMatch(a -> "ROLE_ALMACENERO".equals(a.getAuthority()));
+    }
+
     private void validarAccesoOperacion(String tipo, UserDetails usuario) {
         if (esVendedor(usuario) && !"VENTA".equalsIgnoreCase(tipo)) {
             throw new org.springframework.security.access.AccessDeniedException(
                     "El rol VENDEDOR solo puede consultar y registrar comprobantes de venta");
+        }
+        if (esAlmacenero(usuario) && !"COMPRA".equalsIgnoreCase(tipo)) {
+            throw new org.springframework.security.access.AccessDeniedException(
+                    "El rol ALMACENERO solo puede consultar y registrar comprobantes de compra");
         }
     }
 }
