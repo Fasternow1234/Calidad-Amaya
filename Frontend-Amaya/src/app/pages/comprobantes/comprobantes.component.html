@@ -181,6 +181,15 @@
     </button>
   </div>
 
+  <details class="module-help">
+    <summary>Cómo usar este módulo</summary>
+    <ol>
+      <li>Selecciona «Nuevo comprobante» y elige la operación disponible para tu rol.</li>
+      <li>Completa proveedor o cliente, fecha y productos; al guardar, la compra registra entradas y la venta registra salidas de stock.</li>
+      <li>Busca, filtra y abre comprobantes para ver o imprimir el detalle. Anular un comprobante revierte su movimiento de inventario.</li>
+    </ol>
+  </details>
+
   @if (formVisible()) {
     <app-nuevo-comprobante
       (cerrado)="formVisible.set(false)"

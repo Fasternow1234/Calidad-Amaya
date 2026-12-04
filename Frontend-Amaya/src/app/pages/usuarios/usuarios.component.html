@@ -8,6 +8,15 @@
     <button class="btn-primary" type="button" (click)="nuevo()">＋ Nuevo usuario</button>
   </header>
 
+  <details class="module-help">
+    <summary>Cómo usar este módulo</summary>
+    <ol>
+      <li>Selecciona «Nuevo usuario» y completa el nombre, usuario, rol y contraseña inicial.</li>
+      <li>Para editar una cuenta, deja la contraseña en blanco si no deseas cambiarla.</li>
+      <li>Usa las acciones de cada cuenta para editarla o cambiar su estado; activa «Mostrar inactivos» para consultarlas.</li>
+    </ol>
+  </details>
+
   @if (mensaje()) { <div class="notice success" role="status">{{ mensaje() }}</div> }
   @if (error()) { <div class="notice error" role="alert">{{ error() }}</div> }
 

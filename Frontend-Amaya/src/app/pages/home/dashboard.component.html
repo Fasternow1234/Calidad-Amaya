@@ -3,6 +3,14 @@
     <div><p class="eyebrow">PANEL DE CONTROL</p><h1>&iexcl;Bienvenido, {{ usuario()?.nombreEmpleado }}!</h1><p>Resumen de actividad y estado del inventario.</p></div>
     <span class="today">{{ fechaActual }}</span>
   </div>
+  <details class="module-help">
+    <summary>Cómo usar este módulo</summary>
+    <ol>
+      <li>Revisa las tarjetas para conocer el estado del catálogo y la actividad reciente.</li>
+      <li>Consulta las alertas para identificar productos agotados o con pocas existencias.</li>
+      <li>Los datos mostrados dependen de tu rol: ventas para el área comercial y movimientos para almacén.</li>
+    </ol>
+  </details>
   <div class="metric-grid">
     <article class="metric-card"><span class="metric-icon blue">P</span><div><p>Productos activos</p><strong>{{ cargandoProductos() ? '...' : productos().length }}</strong><small>En el cat&aacute;logo</small></div></article>
     <article class="metric-card"><span class="metric-icon red">!</span><div><p>Sin stock</p><strong>{{ cargandoProductos() ? '...' : agotados().length }}</strong><small>Requieren reposici&oacute;n</small></div></article>
