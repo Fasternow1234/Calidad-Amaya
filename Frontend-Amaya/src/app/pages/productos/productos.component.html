@@ -119,9 +119,15 @@
   <details class="module-help">
     <summary>Cómo usar este módulo</summary>
     <ol>
-      <li>Registra cada producto con su categoría, unidad de medida, precios y almacén asignado.</li>
-      <li>Busca productos en el catálogo para revisar sus datos y existencias.</li>
-      <li>El stock se actualiza con los movimientos de entrada y salida; modifica el estado desde las acciones disponibles.</li>
+      @if (puedeGestionarCatalogo()) {
+        <li>Registra cada producto con su categoría, unidad de medida, precios y almacén asignado.</li>
+        <li>Busca productos en el catálogo para revisar sus datos y existencias.</li>
+        <li>El stock se actualiza con los movimientos de entrada y salida; modifica el estado desde las acciones disponibles.</li>
+      } @else {
+        <li>Consulta el catálogo para revisar los datos, precios y existencias de los productos.</li>
+        <li>Usa la búsqueda para localizar productos; con tu rol puedes consultar el catálogo, pero no crear ni modificar productos.</li>
+        <li>Para solicitar un alta o una corrección, contacta a un administrador o almacenero.</li>
+      }
     </ol>
   </details>
   @if (formVisible() && puedeGestionarCatalogo()) {

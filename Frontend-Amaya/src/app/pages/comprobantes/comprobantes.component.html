@@ -184,8 +184,16 @@
   <details class="module-help">
     <summary>Cómo usar este módulo</summary>
     <ol>
-      <li>Selecciona «Nuevo comprobante» y elige la operación disponible para tu rol.</li>
-      <li>Completa proveedor o cliente, fecha y productos; al guardar, la compra registra entradas y la venta registra salidas de stock.</li>
+      <li>Selecciona «Nuevo comprobante» y registra la operación permitida para tu rol:
+        @if (rolUsuario() === 'ALMACENERO') {
+          compras, que ingresan productos al almacén.
+        } @else if (rolUsuario() === 'VENDEDOR') {
+          ventas, que descuentan productos del stock.
+        } @else {
+          compras o ventas.
+        }
+      </li>
+      <li>Completa el proveedor o cliente que corresponda, la fecha y los productos para registrar el comprobante.</li>
       <li>Busca, filtra y abre comprobantes para ver o imprimir el detalle. Anular un comprobante revierte su movimiento de inventario.</li>
     </ol>
   </details>

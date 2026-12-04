@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { ComprobanteService } from '../../services/comprobante.service';
 import { Comprobante } from '../../models/comprobante.models';
 import { NuevoComprobanteComponent } from './nuevo-comprobante.component';
+import { AuthService } from '../../services/auth.service';
 
 type ToastTipo = 'success' | 'error';
 type FiltroTipo = 'TODOS' | 'COMPRA' | 'VENTA';
@@ -27,7 +28,9 @@ interface Toast {
 })
 export class ComprobantesComponent implements OnInit {
   private readonly comprobanteService = inject(ComprobanteService);
+  private readonly authService = inject(AuthService);
 
+  readonly rolUsuario = computed(() => this.authService.usuario()?.rol ?? '');
   readonly comprobantes = signal<Comprobante[]>([]);
   readonly cargando = signal(false);
   readonly busqueda = signal('');
