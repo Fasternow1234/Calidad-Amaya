@@ -11,9 +11,9 @@
   <details class="module-help">
     <summary>Cómo usar este módulo</summary>
     <ol>
-      <li>Selecciona «Nuevo usuario» y completa el nombre, usuario, rol y contraseña inicial.</li>
-      <li>Para editar una cuenta, deja la contraseña en blanco si no deseas cambiarla.</li>
-      <li>Usa las acciones de cada cuenta para editarla o cambiar su estado; activa «Mostrar inactivos» para consultarlas.</li>
+      <li>Para crear una cuenta, presiona «Nuevo usuario», completa nombre, usuario, rol y contraseña inicial, y presiona «Guardar usuario».</li>
+      <li>Para modificar una cuenta activa, encuentra su fila y presiona «Editar». Cambia los datos; deja la contraseña en blanco si no quieres cambiarla y presiona «Guardar usuario».</li>
+      <li>Para desactivar una cuenta activa, presiona «Desactivar» en su fila y confirma el mensaje. Para reactivar una cuenta, marca primero «Mostrar inactivos», encuentra la fila y presiona «Reactivar»; confirma el mensaje.</li>
     </ol>
   </details>
 
@@ -32,15 +32,15 @@
       <form [formGroup]="form" (ngSubmit)="guardar()">
         <div class="form-grid">
           <label>Nombre completo
-            <input type="text" formControlName="nombreEmpleado" autocomplete="name" [attr.aria-invalid]="form.controls.nombreEmpleado.touched && form.controls.nombreEmpleado.invalid" [attr.aria-describedby]="form.controls.nombreEmpleado.touched && form.controls.nombreEmpleado.invalid ? 'nombre-empleado-error' : null" />
+            <input type="text" formControlName="nombreEmpleado" placeholder="Ej: Juan Pérez García" autocomplete="name" [attr.aria-invalid]="form.controls.nombreEmpleado.touched && form.controls.nombreEmpleado.invalid" [attr.aria-describedby]="form.controls.nombreEmpleado.touched && form.controls.nombreEmpleado.invalid ? 'nombre-empleado-error' : null" />
             @if (form.controls.nombreEmpleado.touched && form.controls.nombreEmpleado.invalid) { <small id="nombre-empleado-error">Ingresa el nombre completo.</small> }
           </label>
           <label>Nombre de usuario
-            <input type="text" formControlName="nombreUsuario" autocomplete="username" [attr.aria-invalid]="form.controls.nombreUsuario.touched && form.controls.nombreUsuario.invalid" [attr.aria-describedby]="form.controls.nombreUsuario.touched && form.controls.nombreUsuario.invalid ? 'nombre-usuario-error' : null" />
+            <input type="text" formControlName="nombreUsuario" placeholder="Ej: jperez" autocomplete="username" [attr.aria-invalid]="form.controls.nombreUsuario.touched && form.controls.nombreUsuario.invalid" [attr.aria-describedby]="form.controls.nombreUsuario.touched && form.controls.nombreUsuario.invalid ? 'nombre-usuario-error' : null" />
             @if (form.controls.nombreUsuario.touched && form.controls.nombreUsuario.invalid) { <small id="nombre-usuario-error">Ingresa un nombre de usuario.</small> }
           </label>
           <label>Correo electrónico <span class="optional">Opcional</span>
-            <input type="email" formControlName="email" autocomplete="email" [attr.aria-invalid]="form.controls.email.touched && form.controls.email.invalid" [attr.aria-describedby]="form.controls.email.touched && form.controls.email.invalid ? 'email-error' : null" />
+            <input type="email" formControlName="email" placeholder="Ej: juan@empresa.com" autocomplete="email" [attr.aria-invalid]="form.controls.email.touched && form.controls.email.invalid" [attr.aria-describedby]="form.controls.email.touched && form.controls.email.invalid ? 'email-error' : null" />
             @if (form.controls.email.touched && form.controls.email.invalid) { <small id="email-error">Revisa el formato del correo.</small> }
           </label>
           <label>Rol

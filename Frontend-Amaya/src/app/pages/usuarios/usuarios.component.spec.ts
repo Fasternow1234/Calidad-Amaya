@@ -42,6 +42,19 @@ describe('UsuariosComponent', () => {
     expect(fixture.nativeElement.querySelector('#rol-error')?.textContent).toContain('Selecciona un rol');
   });
 
+  it('muestra ejemplos del tipo de dato esperado en los campos de usuario', async () => {
+    const fixture = await crearComponente();
+    fixture.componentInstance.nuevo();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('[formControlName="nombreEmpleado"]')?.placeholder)
+      .toBe('Ej: Juan Pérez García');
+    expect(fixture.nativeElement.querySelector('[formControlName="nombreUsuario"]')?.placeholder)
+      .toBe('Ej: jperez');
+    expect(fixture.nativeElement.querySelector('[formControlName="email"]')?.placeholder)
+      .toBe('Ej: juan@empresa.com');
+  });
+
   it('no ofrece el rol administrador al crear una cuenta como administrador', async () => {
     const fixture = await crearComponente([
       { id: 1, nombre: 'ADMINISTRADOR', descripcion: null },

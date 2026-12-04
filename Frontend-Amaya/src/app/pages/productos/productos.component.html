@@ -120,12 +120,13 @@
     <summary>Cómo usar este módulo</summary>
     <ol>
       @if (puedeGestionarCatalogo()) {
-        <li>Registra cada producto con su categoría, unidad de medida, precios y almacén asignado.</li>
-        <li>Busca productos en el catálogo para revisar sus datos y existencias.</li>
-        <li>El stock se actualiza con los movimientos de entrada y salida; modifica el estado desde las acciones disponibles.</li>
+        <li>Para crear un producto, presiona «Nuevo producto», completa nombre, categoría, unidad, precios y almacén, y presiona «Guardar».</li>
+        <li>Para encontrar un producto, escribe su nombre o código en el buscador; presiona «Ver detalle» para consultarlo o «Editar» para cambiar los datos y luego «Actualizar».</li>
+        <li>Para desactivar un producto activo, presiona «Eliminar» y confirma con «Sí, eliminar». Para reactivarlo, marca primero «Mostrar inactivos», encuentra su fila, presiona «Reactivar» y confirma con «Sí, reactivar».</li>
+        <li>El stock se modifica al registrar entradas o salidas; no se cambia desde el formulario del producto.</li>
       } @else {
-        <li>Consulta el catálogo para revisar los datos, precios y existencias de los productos.</li>
-        <li>Usa la búsqueda para localizar productos; con tu rol puedes consultar el catálogo, pero no crear ni modificar productos.</li>
+        <li>Escribe el nombre o código en el buscador para localizar un producto y revisar sus datos, precios y existencias.</li>
+        <li>Tu rol es de consulta: no aparecen «Nuevo producto» ni la casilla «Mostrar inactivos», por lo que no puedes crear, modificar o reactivar productos.</li>
         <li>Para solicitar un alta o una corrección, contacta a un administrador o almacenero.</li>
       }
     </ol>

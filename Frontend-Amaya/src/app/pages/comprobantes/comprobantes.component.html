@@ -185,17 +185,18 @@
   <details class="module-help">
     <summary>Cómo usar este módulo</summary>
     <ol>
-      <li>Selecciona «Nuevo comprobante» y registra la operación permitida para tu rol:
+      <li>Para registrar una operación, presiona «Nuevo comprobante» y selecciona en «Tipo de operación» la opción que permite tu rol:
         @if (rolUsuario() === 'ALMACENERO') {
-          compras, que ingresan productos al almacén.
+          «Compra (ingresa mercadería)».
         } @else if (rolUsuario() === 'VENDEDOR') {
-          ventas, que descuentan productos del stock.
+          «Venta (sale mercadería)».
         } @else {
-          compras o ventas.
+          «Compra (ingresa mercadería)» o «Venta (sale mercadería)».
         }
       </li>
-      <li>Completa el proveedor o cliente que corresponda, la fecha y los productos para registrar el comprobante.</li>
-      <li>Busca, filtra y abre comprobantes para ver o imprimir el detalle. Anular un comprobante revierte su movimiento de inventario.</li>
+      <li>Completa proveedor o cliente, fecha y tipo de comprobante («Factura» o «Boleta»). En «Productos», selecciona el producto y completa cantidad y precio; presiona «Agregar línea» si necesitas añadir otro. Al terminar, presiona «Registrar comprobante».</li>
+      <li>Para localizar comprobantes, escribe en el buscador y presiona «Todos», «Compras» o «Ventas». Para incluir los anulados, marca primero «Mostrar anulados».</li>
+      <li>En la fila del comprobante, presiona «Ver detalle»; en el detalle, usa «Voucher 80 mm» o «PDF / A4» para imprimir. Para anular uno activo, vuelve a la fila, presiona «Anular» y confirma con «Sí, anular»; la anulación no se puede revertir.</li>
     </ol>
   </details>
 
