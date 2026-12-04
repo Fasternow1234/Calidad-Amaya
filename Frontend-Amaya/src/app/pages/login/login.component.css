@@ -71,7 +71,7 @@
 }
 
 .form-group input:focus {
-  outline: none;
+  outline: auto;
   border-color: #1976d2;
   box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
 }

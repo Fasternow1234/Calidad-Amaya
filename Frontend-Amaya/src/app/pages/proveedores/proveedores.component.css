@@ -196,7 +196,7 @@
   color: var(--text);
 }
 .form-group input:focus {
-  outline: none;
+  outline: auto;
   border-color: var(--accent);
   box-shadow: 0 0 0 4px rgba(25, 118, 210, 0.15);
 }
@@ -308,7 +308,7 @@
   box-sizing: border-box;
 }
 .buscador-input:focus {
-  outline: none;
+  outline: auto;
   border-color: var(--accent);
   box-shadow: 0 0 0 4px rgba(25, 118, 210, 0.15);
 }
@@ -715,7 +715,7 @@
   display: flex;
   flex-direction: column;
 }
-.modal:focus { outline: none; }
+.modal:focus { outline: auto; }
 .modal-header {
   display: flex;
   align-items: center;

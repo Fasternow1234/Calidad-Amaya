@@ -2,6 +2,7 @@ import { Component, inject, signal, computed, OnInit, HostListener } from '@angu
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ProductoService } from '../../services/producto.service';
+import { AccessibleDialogDirective } from '../../directives/accessible-dialog.directive';
 import { CategoriaService } from '../../services/categoria.service';
 import { AlmacenService } from '../../services/almacen.service';
 import { Producto } from '../../models/producto.models';
@@ -29,7 +30,7 @@ interface Confirmacion {
 @Component({
   selector: 'app-productos',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, AccessibleDialogDirective],
   templateUrl: './productos.component.html',
   styleUrl: './productos.component.css'
 })

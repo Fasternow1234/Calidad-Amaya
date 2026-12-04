@@ -10,7 +10,7 @@
   --text-soft: #334155;
   --text-muted: #475569;
   --text-faint: #64748b;
-  --text-placeholder: #94a3b8;
+  --text-placeholder: #64748b;
   --shadow-sm: rgba(15, 23, 42, 0.06);
   --shadow-md: rgba(15, 23, 42, 0.12);
   --shadow-lg: rgba(15, 23, 42, 0.18);
@@ -58,7 +58,7 @@
   --text-soft: #e2e8f0;
   --text-muted: #cbd5e1;
   --text-faint: #94a3b8;
-  --text-placeholder: #64748b;
+  --text-placeholder: #94a3b8;
   --shadow-sm: rgba(0, 0, 0, 0.5);
   --shadow-md: rgba(0, 0, 0, 0.6);
   --shadow-lg: rgba(0, 0, 0, 0.7);
@@ -121,6 +121,55 @@ textarea {
   color: inherit;
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.th-sort > button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.th-sort > button:hover {
+  color: var(--text);
+  background: var(--bg-hover);
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 1000;
+  top: 8px;
+  left: 8px;
+  transform: translateY(-160%);
+  padding: 10px 14px;
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  background: var(--bg-card);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
 .module-help {
   margin-bottom: 18px;
   border: 1px solid var(--border);
@@ -154,6 +203,17 @@ textarea {
 
 .module-help li + li {
   margin-top: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 .modo-oscuro .content h1,

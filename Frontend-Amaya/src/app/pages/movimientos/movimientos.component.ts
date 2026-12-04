@@ -2,6 +2,7 @@ import { Component, inject, signal, computed, OnInit, HostListener } from '@angu
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MovimientoService } from '../../services/movimiento.service';
+import { AccessibleDialogDirective } from '../../directives/accessible-dialog.directive';
 import { Movimiento } from '../../models/movimiento.models';
 
 type FiltroTipo = 'TODOS' | 'ENTRADA' | 'SALIDA';
@@ -11,7 +12,7 @@ type OrdenDireccion = 'asc' | 'desc';
 @Component({
   selector: 'app-movimientos',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, AccessibleDialogDirective],
   templateUrl: './movimientos.component.html',
   styleUrl: './movimientos.component.css'
 })

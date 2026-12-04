@@ -2,6 +2,7 @@ import { Component, inject, signal, computed, OnInit, HostListener } from '@angu
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
 import { ProveedorService } from '../../services/proveedor.service';
+import { AccessibleDialogDirective } from '../../directives/accessible-dialog.directive';
 import { Proveedor } from '../../models/proveedor.models';
 
 type ToastTipo = 'success' | 'error';
@@ -48,7 +49,7 @@ function telefonoValidator(control: AbstractControl): ValidationErrors | null {
 @Component({
   selector: 'app-proveedores',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, AccessibleDialogDirective],
   templateUrl: './proveedores.component.html',
   styleUrl: './proveedores.component.css'
 })

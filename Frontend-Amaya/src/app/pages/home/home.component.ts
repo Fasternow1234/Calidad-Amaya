@@ -84,6 +84,34 @@ export class HomeComponent implements OnInit {
     this.seccionActiva.set(codigo);
   }
 
+  manejarTeclasNavegacion(event: KeyboardEvent): void {
+    const nav = event.currentTarget as HTMLElement;
+    const botones = Array.from(nav.querySelectorAll<HTMLButtonElement>('.nav-item'));
+    const indiceActual = botones.findIndex(boton => boton === event.target);
+    if (indiceActual < 0 || botones.length === 0) return;
+
+    let indiceSiguiente: number;
+    switch (event.key) {
+      case 'ArrowDown':
+        indiceSiguiente = (indiceActual + 1) % botones.length;
+        break;
+      case 'ArrowUp':
+        indiceSiguiente = (indiceActual - 1 + botones.length) % botones.length;
+        break;
+      case 'Home':
+        indiceSiguiente = 0;
+        break;
+      case 'End':
+        indiceSiguiente = botones.length - 1;
+        break;
+      default:
+        return;
+    }
+
+    event.preventDefault();
+    botones[indiceSiguiente].focus();
+  }
+
   toggleMenu(event: Event): void {
     event.stopPropagation();
     this.menuAbierto.update((v) => !v);

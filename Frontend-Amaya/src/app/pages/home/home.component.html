@@ -1,7 +1,8 @@
 <div class="home-wrapper" [class.modo-oscuro]="modoOscuro()">
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
   <header class="topbar">
     <div class="topbar-brand">
-      <div class="logo">DA</div>
+      <div class="logo" aria-hidden="true">DA</div>
       <span>Distribuidora Amaya</span>
     </div>
     <div class="topbar-actions">
@@ -31,12 +32,12 @@
         }
       </button>
       <div class="user-menu">
-        <button class="user-button" (click)="toggleMenu($event)">
-          <div class="user-avatar">
+        <button class="user-button" [attr.aria-expanded]="menuAbierto()" (click)="toggleMenu($event)">
+          <div class="user-avatar" aria-hidden="true">
             {{ usuario()?.nombreEmpleado?.charAt(0) ?? 'U' }}
           </div>
           <span class="user-name">{{ usuario()?.nombreEmpleado }}</span>
-          <span class="chevron" [class.open]="menuAbierto()">▾</span>
+          <span class="chevron" aria-hidden="true" [class.open]="menuAbierto()">▾</span>
         </button>
         @if (menuAbierto()) {
           <div class="dropdown" (click)="$event.stopPropagation()">
@@ -54,20 +55,21 @@
   </header>
   <div class="body">
     <aside class="sidebar">
-      <nav class="sidebar-nav">
+      <nav class="sidebar-nav" aria-label="Navegación principal. Usa flechas arriba y abajo, Inicio y Fin para recorrer los módulos; Enter o Espacio para abrirlos." (keydown)="manejarTeclasNavegacion($event)">
         @for (item of menu(); track item.codigo) {
           <button
             class="nav-item"
             [class.active]="seccionActiva() === item.codigo"
+            [attr.aria-current]="seccionActiva() === item.codigo ? 'page' : null"
             (click)="seleccionar(item.codigo)"
           >
-            <span class="nav-icon">{{ item.icono }}</span>
+            <span class="nav-icon" aria-hidden="true">{{ item.icono }}</span>
             <span class="nav-label">{{ item.nombre }}</span>
           </button>
         }
       </nav>
     </aside>
-    <main class="content">
+    <main class="content" id="main-content" tabindex="-1">
       @if (seccionActiva() === 'inicio') {
         <app-dashboard />
       }

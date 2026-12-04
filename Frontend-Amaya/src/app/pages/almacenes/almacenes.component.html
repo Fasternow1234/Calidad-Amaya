@@ -22,7 +22,7 @@
 
   @if (almacenViendo()) {
     <div class="modal-overlay" (click)="cerrarVista()" role="presentation">
-      <div class="modal modal-view" role="dialog" aria-modal="true" aria-labelledby="modal-detalle-almacen-titulo" tabindex="-1" (click)="$event.stopPropagation()">
+      <div class="modal modal-view" role="dialog" aria-modal="true" aria-labelledby="modal-detalle-almacen-titulo" tabindex="-1" appAccessibleDialog (click)="$event.stopPropagation()">
         <div class="modal-header modal-header-view">
           <div class="modal-icon modal-icon-view">
             <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -67,7 +67,7 @@
 
   @if (stockViendo()) {
     <div class="modal-overlay" (click)="cerrarStock()" role="presentation">
-      <div class="modal modal-view modal-stock" role="dialog" aria-modal="true" aria-labelledby="modal-stock-titulo" tabindex="-1" (click)="$event.stopPropagation()">
+      <div class="modal modal-view modal-stock" role="dialog" aria-modal="true" aria-labelledby="modal-stock-titulo" tabindex="-1" appAccessibleDialog (click)="$event.stopPropagation()">
         <div class="modal-header modal-header-view">
           <div class="modal-icon modal-icon-view">
             <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -89,7 +89,7 @@
           <div class="stock-toolbar">
             <div class="stock-buscador">
               <svg class="stock-buscador-icono" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input type="text" placeholder="Buscar producto o SKU..." [value]="busquedaStockModal()" (input)="onBuscarStock($event)" />
+              <input type="text" aria-label="Buscar producto o SKU en el almacén" placeholder="Buscar producto o SKU..." [value]="busquedaStockModal()" (input)="onBuscarStock($event)" />
               @if (busquedaStockModal()) {
                 <button class="stock-buscador-limpiar" (click)="limpiarBusquedaStock()" title="Limpiar" aria-label="Limpiar búsqueda">
                   <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -129,6 +129,7 @@
             </div>
           } @else {
             <table class="stock-tabla">
+              <caption class="sr-only">Productos y cantidades del almacén seleccionado</caption>
               <thead>
                 <tr>
                   <th scope="col">Producto</th>
@@ -168,7 +169,7 @@
 
   @if (confirmacion()) {
     <div class="modal-overlay" (click)="cancelarConfirmacion()" role="presentation">
-      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-confirmar-titulo" tabindex="-1" (click)="$event.stopPropagation()">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-confirmar-titulo" tabindex="-1" appAccessibleDialog (click)="$event.stopPropagation()">
         <div class="modal-header" [class.modal-header-danger]="confirmacion()!.accion === 'eliminar'">
           <div class="modal-icon">
             @if (confirmacion()!.accion === 'eliminar') {
@@ -299,7 +300,7 @@
   <div class="toolbar">
     <div class="buscador">
       <svg class="buscador-icono" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input type="text" class="buscador-input" placeholder="Buscar por nombre o dirección..." [value]="busqueda()" (input)="onBuscar($event)" />
+      <input type="text" class="buscador-input" aria-label="Buscar almacenes por nombre o dirección" placeholder="Buscar por nombre o dirección..." [value]="busqueda()" (input)="onBuscar($event)" />
       @if (busqueda()) {
         <button class="buscador-limpiar" (click)="limpiarBusqueda()" title="Limpiar" aria-label="Limpiar búsqueda">
           <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -314,13 +315,13 @@
   </div>
 
   <div class="filtros-rapidos" role="group" aria-label="Filtrar almacenes">
-    <button type="button" class="chip" [class.activo]="filtroRapido() === 'todos'" (click)="cambiarFiltroRapido('todos')">
+    <button type="button" class="chip" [class.activo]="filtroRapido() === 'todos'" [attr.aria-pressed]="filtroRapido() === 'todos'" (click)="cambiarFiltroRapido('todos')">
       Todos <span class="chip-count">{{ contarPorFiltro('todos') }}</span>
     </button>
-    <button type="button" class="chip" [class.activo]="filtroRapido() === 'con-productos'" (click)="cambiarFiltroRapido('con-productos')">
+    <button type="button" class="chip" [class.activo]="filtroRapido() === 'con-productos'" [attr.aria-pressed]="filtroRapido() === 'con-productos'" (click)="cambiarFiltroRapido('con-productos')">
       Con productos <span class="chip-count">{{ contarPorFiltro('con-productos') }}</span>
     </button>
-    <button type="button" class="chip" [class.activo]="filtroRapido() === 'vacios'" (click)="cambiarFiltroRapido('vacios')">
+    <button type="button" class="chip" [class.activo]="filtroRapido() === 'vacios'" [attr.aria-pressed]="filtroRapido() === 'vacios'" (click)="cambiarFiltroRapido('vacios')">
       Vacíos <span class="chip-count">{{ contarPorFiltro('vacios') }}</span>
     </button>
   </div>
@@ -371,11 +372,11 @@
           <thead>
             <tr>
               <th scope="col" class="col-id">#</th>
-              <th scope="col" class="th-sort" (click)="ordenarPor('nombre')">
-                Nombre <span class="sort-icon">{{ iconoOrden('nombre') }}</span>
+              <th scope="col" class="th-sort" [attr.aria-sort]="ordenCampo() === 'nombre' ? (ordenDireccion() === 'asc' ? 'ascending' : 'descending') : null">
+                <button type="button" (click)="ordenarPor('nombre')">Nombre <span class="sort-icon" aria-hidden="true">{{ iconoOrden('nombre') }}</span></button>
               </th>
-              <th scope="col" class="col-productos th-sort" (click)="ordenarPor('productos')">
-                Productos <span class="sort-icon">{{ iconoOrden('productos') }}</span>
+              <th scope="col" class="col-productos th-sort" [attr.aria-sort]="ordenCampo() === 'productos' ? (ordenDireccion() === 'asc' ? 'ascending' : 'descending') : null">
+                <button type="button" (click)="ordenarPor('productos')">Productos <span class="sort-icon" aria-hidden="true">{{ iconoOrden('productos') }}</span></button>
               </th>
               <th scope="col">Dirección</th>
               <th scope="col" class="col-estado">Estado</th>

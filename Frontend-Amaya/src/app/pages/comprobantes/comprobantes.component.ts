@@ -5,6 +5,7 @@ import { ComprobanteService } from '../../services/comprobante.service';
 import { Comprobante } from '../../models/comprobante.models';
 import { NuevoComprobanteComponent } from './nuevo-comprobante.component';
 import { AuthService } from '../../services/auth.service';
+import { AccessibleDialogDirective } from '../../directives/accessible-dialog.directive';
 
 type ToastTipo = 'success' | 'error';
 type FiltroTipo = 'TODOS' | 'COMPRA' | 'VENTA';
@@ -22,7 +23,7 @@ interface Toast {
 @Component({
   selector: 'app-comprobantes',
   standalone: true,
-  imports: [CommonModule, FormsModule, NuevoComprobanteComponent],
+  imports: [CommonModule, FormsModule, NuevoComprobanteComponent, AccessibleDialogDirective],
   templateUrl: './comprobantes.component.html',
   styleUrl: './comprobantes.component.css'
 })

@@ -1,8 +1,8 @@
-<div class="login-wrapper">
+<main class="login-wrapper">
   <div class="login-card">
 
     <div class="brand">
-      <div class="logo">DA</div>
+      <div class="logo" aria-hidden="true">DA</div>
       <h1>Distribuidora Amaya</h1>
       <p>Sistema de gestión</p>
     </div>
@@ -17,12 +17,13 @@
           formControlName="nombreUsuario"
           placeholder="Ingresa tu usuario"
           autocomplete="username"
+          [attr.aria-invalid]="nombreUsuario.touched && nombreUsuario.invalid"
+          [attr.aria-describedby]="nombreUsuario.touched && nombreUsuario.invalid ? 'nombre-usuario-error' : null"
         />
         @if (nombreUsuario.touched && nombreUsuario.invalid) {
-          <small class="error">El usuario es obligatorio</small>
+          <small class="error" id="nombre-usuario-error">El usuario es obligatorio</small>
         }
       </div>
-
       <div class="form-group">
         <label for="password">Contraseña</label>
         <div class="input-password">
@@ -32,6 +33,8 @@
             formControlName="password"
             placeholder="••••••••"
             autocomplete="current-password"
+            [attr.aria-invalid]="password.touched && password.invalid"
+            [attr.aria-describedby]="password.touched && password.invalid ? 'password-error' : null"
           />
           <button
             type="button"
@@ -53,7 +56,7 @@
           </button>
         </div>
         @if (password.touched && password.invalid) {
-          <small class="error">
+          <small class="error" id="password-error">
             @if (password.errors?.['required']) {
               La contraseña es obligatoria
             }
@@ -65,7 +68,7 @@
       </div>
 
       @if (errorMessage()) {
-        <div class="alert-error">{{ errorMessage() }}</div>
+        <div class="alert-error" role="alert">{{ errorMessage() }}</div>
       }
 
       <button type="submit" class="btn-primary" [disabled]="loading()">
@@ -75,4 +78,4 @@
     </form>
 
   </div>
-</div>
+</main>

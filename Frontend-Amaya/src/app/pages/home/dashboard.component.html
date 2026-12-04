@@ -12,18 +12,18 @@
     </ol>
   </details>
   <div class="metric-grid">
-    <article class="metric-card"><span class="metric-icon blue">P</span><div><p>Productos activos</p><strong>{{ cargandoProductos() ? '...' : productos().length }}</strong><small>En el cat&aacute;logo</small></div></article>
-    <article class="metric-card"><span class="metric-icon red">!</span><div><p>Sin stock</p><strong>{{ cargandoProductos() ? '...' : agotados().length }}</strong><small>Requieren reposici&oacute;n</small></div></article>
-    <article class="metric-card"><span class="metric-icon amber">+</span><div><p>Stock bajo</p><strong>{{ cargandoProductos() ? '...' : stockBajo().length }}</strong><small>Hasta {{ umbralStockBajo }} unidades</small></div></article>
+    <article class="metric-card"><span class="metric-icon blue" aria-hidden="true">P</span><div><p>Productos activos</p><strong>{{ cargandoProductos() ? '...' : productos().length }}</strong><small>En el cat&aacute;logo</small></div></article>
+    <article class="metric-card"><span class="metric-icon red" aria-hidden="true">!</span><div><p>Sin stock</p><strong>{{ cargandoProductos() ? '...' : agotados().length }}</strong><small>Requieren reposici&oacute;n</small></div></article>
+    <article class="metric-card"><span class="metric-icon amber" aria-hidden="true">+</span><div><p>Stock bajo</p><strong>{{ cargandoProductos() ? '...' : stockBajo().length }}</strong><small>Hasta {{ umbralStockBajo }} unidades</small></div></article>
     @if (esComercial()) {
-      <article class="metric-card"><span class="metric-icon green">S/</span><div><p>Ventas de hoy</p><strong>{{ cargandoComprobantes() ? '...' : moneda(totalVentasHoy()) }}</strong><small>{{ ventasHoy().length }} comprobantes activos</small></div></article>
+      <article class="metric-card"><span class="metric-icon green" aria-hidden="true">S/</span><div><p>Ventas de hoy</p><strong>{{ cargandoComprobantes() ? '...' : moneda(totalVentasHoy()) }}</strong><small>{{ ventasHoy().length }} comprobantes activos</small></div></article>
     } @else {
-      <article class="metric-card"><span class="metric-icon green">M</span><div><p>Movimientos de hoy</p><strong>{{ cargandoMovimientos() ? '...' : movimientosHoy().length }}</strong><small>{{ entradasHoy() }} entradas / {{ salidasHoy() }} salidas</small></div></article>
+      <article class="metric-card"><span class="metric-icon green" aria-hidden="true">M</span><div><p>Movimientos de hoy</p><strong>{{ cargandoMovimientos() ? '...' : movimientosHoy().length }}</strong><small>{{ entradasHoy() }} entradas / {{ salidasHoy() }} salidas</small></div></article>
     }
   </div>
-  @if (errorProductos()) { <p class="inline-error">No se pudo cargar el cat&aacute;logo. Actualiza la p&aacute;gina para reintentar.</p> }
-  @if (esComercial() && errorComprobantes()) { <p class="inline-error">No se pudieron cargar las ventas.</p> }
-  @if (esInventario() && errorMovimientos()) { <p class="inline-error">No se pudieron cargar los movimientos.</p> }
+  @if (errorProductos()) { <p class="inline-error" role="alert">No se pudo cargar el cat&aacute;logo. Actualiza la p&aacute;gina para reintentar.</p> }
+  @if (esComercial() && errorComprobantes()) { <p class="inline-error" role="alert">No se pudieron cargar las ventas.</p> }
+  @if (esInventario() && errorMovimientos()) { <p class="inline-error" role="alert">No se pudieron cargar los movimientos.</p> }
   <div class="dash-grid">
     <article class="panel chart-panel">
       <div class="panel-heading"><div><h2>{{ esComercial() ? 'Ventas de los &uacute;ltimos 7 d&iacute;as' : 'Movimientos de los &uacute;ltimos 7 d&iacute;as' }}</h2><p>{{ esComercial() ? 'Importe de comprobantes activos' : 'Cantidad de operaciones registradas' }}</p></div><span class="panel-icon">#</span></div>

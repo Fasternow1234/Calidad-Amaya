@@ -2,6 +2,7 @@ import { Component, inject, signal, computed, OnInit, HostListener } from '@angu
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CategoriaService } from '../../services/categoria.service';
+import { AccessibleDialogDirective } from '../../directives/accessible-dialog.directive';
 import { Categoria } from '../../models/categoria.models';
 
 type ToastTipo = 'success' | 'error';
@@ -24,7 +25,7 @@ interface Confirmacion {
 @Component({
   selector: 'app-categorias',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, AccessibleDialogDirective],
   templateUrl: './categorias.component.html',
   styleUrl: './categorias.component.css'
 })

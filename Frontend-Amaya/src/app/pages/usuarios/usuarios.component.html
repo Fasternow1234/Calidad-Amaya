@@ -32,27 +32,27 @@
       <form [formGroup]="form" (ngSubmit)="guardar()">
         <div class="form-grid">
           <label>Nombre completo
-            <input type="text" formControlName="nombreEmpleado" autocomplete="name" />
-            @if (form.controls.nombreEmpleado.touched && form.controls.nombreEmpleado.invalid) { <small>Ingresa el nombre completo.</small> }
+            <input type="text" formControlName="nombreEmpleado" autocomplete="name" [attr.aria-invalid]="form.controls.nombreEmpleado.touched && form.controls.nombreEmpleado.invalid" [attr.aria-describedby]="form.controls.nombreEmpleado.touched && form.controls.nombreEmpleado.invalid ? 'nombre-empleado-error' : null" />
+            @if (form.controls.nombreEmpleado.touched && form.controls.nombreEmpleado.invalid) { <small id="nombre-empleado-error">Ingresa el nombre completo.</small> }
           </label>
           <label>Nombre de usuario
-            <input type="text" formControlName="nombreUsuario" autocomplete="username" />
-            @if (form.controls.nombreUsuario.touched && form.controls.nombreUsuario.invalid) { <small>Ingresa un nombre de usuario.</small> }
+            <input type="text" formControlName="nombreUsuario" autocomplete="username" [attr.aria-invalid]="form.controls.nombreUsuario.touched && form.controls.nombreUsuario.invalid" [attr.aria-describedby]="form.controls.nombreUsuario.touched && form.controls.nombreUsuario.invalid ? 'nombre-usuario-error' : null" />
+            @if (form.controls.nombreUsuario.touched && form.controls.nombreUsuario.invalid) { <small id="nombre-usuario-error">Ingresa un nombre de usuario.</small> }
           </label>
           <label>Correo electrónico <span class="optional">Opcional</span>
-            <input type="email" formControlName="email" autocomplete="email" />
-            @if (form.controls.email.touched && form.controls.email.invalid) { <small>Revisa el formato del correo.</small> }
+            <input type="email" formControlName="email" autocomplete="email" [attr.aria-invalid]="form.controls.email.touched && form.controls.email.invalid" [attr.aria-describedby]="form.controls.email.touched && form.controls.email.invalid ? 'email-error' : null" />
+            @if (form.controls.email.touched && form.controls.email.invalid) { <small id="email-error">Revisa el formato del correo.</small> }
           </label>
           <label>Rol
-            <select formControlName="idRol">
+            <select formControlName="idRol" [attr.aria-invalid]="form.controls.idRol.touched && form.controls.idRol.invalid" [attr.aria-describedby]="form.controls.idRol.touched && form.controls.idRol.invalid ? 'rol-error' : null">
               <option [ngValue]="0" disabled>Selecciona un rol</option>
               @for (rol of roles(); track rol.id) { <option [ngValue]="rol.id">{{ rol.nombre }}</option> }
             </select>
-            @if (form.controls.idRol.touched && form.controls.idRol.invalid) { <small>Selecciona un rol.</small> }
+            @if (form.controls.idRol.touched && form.controls.idRol.invalid) { <small id="rol-error">Selecciona un rol.</small> }
           </label>
           <label class="password-field">{{ editando() ? 'Nueva contraseña' : 'Contraseña inicial' }}
             <div class="input-password">
-              <input [type]="showPassword() ? 'text' : 'password'" formControlName="password" autocomplete="new-password" maxlength="72" [placeholder]="editando() ? 'Dejar en blanco para conservarla' : 'De 8 a 72 caracteres'" />
+              <input [type]="showPassword() ? 'text' : 'password'" formControlName="password" autocomplete="new-password" maxlength="72" [placeholder]="editando() ? 'Dejar en blanco para conservarla' : 'De 8 a 72 caracteres'" [attr.aria-invalid]="form.controls.password.touched && form.controls.password.invalid" [attr.aria-describedby]="form.controls.password.touched && form.controls.password.invalid ? 'password-error' : null" />
               <button
                 type="button"
                 class="toggle-password"
@@ -72,7 +72,7 @@
                 }
               </button>
             </div>
-            @if (form.controls.password.touched && form.controls.password.invalid) { <small>Usa entre 8 y 72 caracteres.</small> }
+            @if (form.controls.password.touched && form.controls.password.invalid) { <small id="password-error">Usa entre 8 y 72 caracteres.</small> }
           </label>
         </div>
         <div class="form-actions">
@@ -95,7 +95,8 @@
     } @else {
       <div class="table-scroll">
         <table>
-          <thead><tr><th>Usuario</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <caption class="sr-only">Cuentas de usuario registradas</caption>
+          <thead><tr><th scope="col">Usuario</th><th scope="col">Correo</th><th scope="col">Rol</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr></thead>
           <tbody>
             @for (usuario of usuariosVisibles; track usuario.id) {
               <tr>

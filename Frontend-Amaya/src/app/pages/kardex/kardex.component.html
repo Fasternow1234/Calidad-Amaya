@@ -80,7 +80,7 @@
         <div class="table-scroll">
           <table>
             <caption class="sr-only">Kardex físico ordenado cronológicamente</caption>
-            <thead><tr><th>Fecha y hora</th><th>Referencia</th><th>Almacén</th><th class="numeric">Entrada</th><th class="numeric">Salida</th><th class="numeric">Saldo</th></tr></thead>
+            <thead><tr><th scope="col">Fecha y hora</th><th scope="col">Referencia</th><th scope="col">Almacén</th><th scope="col" class="numeric">Entrada</th><th scope="col" class="numeric">Salida</th><th scope="col" class="numeric">Saldo</th></tr></thead>
             <tbody>
               @for (movimiento of resultado.movimientos; track movimiento.id) {
                 <tr>
