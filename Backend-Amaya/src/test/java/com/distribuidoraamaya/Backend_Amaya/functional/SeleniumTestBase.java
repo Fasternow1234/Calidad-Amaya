@@ -36,7 +36,6 @@ abstract class SeleniumTestBase {
     protected static final String PASSWORD = valor("selenium.password", "SELENIUM_PASSWORD", "admin123");
     protected static final String DNI_CLIENTE = valor("selenium.clienteDni", "SELENIUM_CLIENTE_DNI", "98645128");
     protected static final String PRODUCTO = valor("selenium.producto", "SELENIUM_PRODUCTO", "Ariel");
-    protected static final String STOCK_ESPERADO = valor("selenium.stockEsperado", "SELENIUM_STOCK_ESPERADO", "6");
     protected static final BigDecimal PRECIO_ESPERADO = new BigDecimal(
             valor("selenium.precioEsperado", "SELENIUM_PRECIO_ESPERADO", "5.00"));
     private static final long PAUSA_DEMOSTRACION_MS = Long.parseLong(

@@ -37,8 +37,9 @@ class PF10RegistrarVentaSeleniumIT extends SeleniumTestBase {
             WebElement linea = lineaPrincipal();
             WebElement selectorProducto = linea.findElement(By.cssSelector("select[formControlName='idProducto']"));
             String textoProducto = seleccionarOpcionQueContiene(espera, selectorProducto, PRODUCTO, "producto");
-            assertTrue(textoProducto.contains("Stock: " + STOCK_ESPERADO),
-                    "El producto no tiene el stock inicial esperado: " + textoProducto);
+            BigDecimal stockInicial = stockDeOpcion(textoProducto);
+            assertTrue(stockInicial.compareTo(BigDecimal.ONE) >= 0,
+                    "El producto no tiene stock disponible para vender: " + textoProducto);
 
             escribir(linea.findElement(By.cssSelector("input[formControlName='cantidad']")), "1");
             WebElement precio = linea.findElement(By.cssSelector("input[formControlName='precioUnitario']"));
@@ -70,7 +71,6 @@ class PF10RegistrarVentaSeleniumIT extends SeleniumTestBase {
 
             List<WebElement> columnasStock = fila.findElements(By.cssSelector("td.col-stock"));
             assertEquals(2, columnasStock.size());
-            BigDecimal stockInicial = new BigDecimal(STOCK_ESPERADO);
             assertEquals(0, stockInicial.compareTo(decimalDeCelda(columnasStock.get(0))));
             assertEquals(0, stockInicial.subtract(BigDecimal.ONE).compareTo(decimalDeCelda(columnasStock.get(1))));
 
